@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#101317"/>
+  <meta name="description" content="필름 월 무성영화 기록관. 움직이는 유리 포스터 벽을 따라 스무 편의 고전 무성영화를 다시 만나 보세요."/>
+  <title>필름 월 · 무성영화 기록관</title>
+  <link rel="stylesheet" href="./style.css"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d9ee9c'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23101317' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23101317'/%3E%3Ccircle cx='16' cy='10' r='2.4' fill='%23101317'/%3E%3Ccircle cx='16' cy='22' r='2.4' fill='%23101317'/%3E%3Ccircle cx='10' cy='16' r='2.4' fill='%23101317'/%3E%3Ccircle cx='22' cy='16' r='2.4' fill='%23101317'/%3E%3C/svg%3E"/>
+</head>
+<body class="sphere-home film-home">
+  <a class="skip" href="#film-list">영화 목록으로 바로가기</a>
+  <header class="header">
+    <a class="brand" href="./" title="처음으로 돌아가기"><span class="brand-mark" aria-hidden="true">◉</span><span>필름 월<small>무성영화 기록관</small></span></a>
+    <nav aria-label="주요 메뉴" inert="">
+      <button class="nav-active" id="browse">전체 영화</button>
+      <button id="watchlist">나의 목록 <span id="saved-count">0</span></button>
+      <button id="tools-toggle" aria-controls="collection-panel" aria-expanded="false">검색 · 필터</button>
+    </nav>
+  </header>
+  <section id="sphere-intro" aria-labelledby="sphere-title">
+    <div class="sphere-copy">
+      <p class="sphere-kicker">나만의 무성영화 기록관</p>
+      <h1 id="sphere-title">한 롤의 필름,<br/>스무 편의 시간.</h1>
+      <p class="sphere-description">한 컷의 필름이 영화의 세계를 잇습니다.</p>
+      <button id="explore" disabled="">영화관 준비 중 <span aria-hidden="true">↗</span></button>
+      <p class="sphere-hint">필름이 한 바퀴 돌며 영화의 세계를 깨웁니다.</p>
+    </div>
+    <div class="reel-controls">
+      <span id="reel-stage" aria-live="polite">한 롤의 영화</span>
+      <button id="reel-pause" hidden="">회전 멈추기</button>
+      <button id="reel-rewind">다시 재생</button>
+      <button id="reel-next" hidden="">필름 감기 ↗</button>
+      <button id="reel-skip">바로 영화 보기 ↗</button>
+    </div>
+  </section>
+  <main>
+    <h1 id="collection-title" class="sr-only">필름 월 무성영화 기록관</h1>
+    <section class="collection-panel" id="collection-panel" aria-label="영화 검색과 필터" hidden="">
+      <div class="panel-heading"><h2>영화 찾기</h2><button id="tools-close" aria-label="검색과 필터 닫기">×</button></div>
+      <div class="collection-tools">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" placeholder="영화 제목이나 감독 검색" aria-label="영화 제목이나 감독 검색"/><kbd>/</kbd></label>
+        <div class="view-controls" aria-label="보기 방식"><button id="wall-view" aria-pressed="true">포스터 월</button><button id="list-view" aria-pressed="false">목록</button></div>
+      </div>
+      <div class="filter-bar"><div id="filters" role="group" aria-label="장르별 영화 필터"><button data-filter="전체" aria-pressed="true">전체 영화</button><button data-filter="공상 과학" aria-pressed="false">공상 과학</button><button data-filter="모험" aria-pressed="false">모험</button><button data-filter="코미디" aria-pressed="false">코미디</button><button data-filter="드라마" aria-pressed="false">드라마</button><button data-filter="미스터리" aria-pressed="false">미스터리</button></div></div>
+      <div class="panel-links"><button id="about">기록관 소개 ↗</button><button id="credits">이미지와 출처 ↗</button></div>
+    </section>
+    <section class="theater" id="theater" aria-label="곡면 영화 포스터 월">
+      <div id="wall" tabindex="-1" role="region" aria-label="영화 포스터 월. 원하는 방향으로 끌고, 두 손가락을 오므려 필름 구체로 돌아갈 수 있습니다. 방향키로 이동하고 엔터키로 가운데 영화를 엽니다."><canvas id="cinema" aria-hidden="true"></canvas></div>
+      <div id="loading" role="status"><span class="loading-reel" aria-hidden="true"></span><span>영화관을 여는 중</span></div>
+      <div id="empty" hidden=""><h2>영화가 없습니다</h2><p id="empty-text">다른 검색어로 찾아보세요.</p><button id="reset-filters">전체 영화 보기</button></div>
+      <div class="wall-bottom" id="wall-bottom"><div class="wall-instruction"><span class="drag-symbol" aria-hidden="true">↕↔</span><span>자유롭게 끌어서 둘러보기 · <br class="mobile-break"/>두 손가락을 오므려 필름 구체로 <small aria-live="polite" id="results-count">영화관 준비 중</small></span></div><button id="recenter" class="recenter">가운데로 <span aria-hidden="true">↗</span></button></div>
+      <div class="film-list" id="film-list" hidden=""></div>
+    </section>
+  </main>
+  <span id="footer-count" class="sr-only">필름 월</span>
+  <dialog id="film-dialog" aria-labelledby="film-title">
+    <button class="dialog-close" id="film-close" aria-label="영화 정보 닫기">×</button>
+    <div class="film-detail"><div class="poster-wrap"><img id="detail-image" alt="" width="700" height="1000"/></div><div class="detail-copy"><p class="detail-label" id="detail-meta"></p><h2 id="film-title"></h2><dl><div><dt>감독</dt><dd id="detail-director"></dd></div><div><dt>제작 연도</dt><dd id="detail-year"></dd></div></dl><p id="detail-description"></p><button id="save-film" class="primary-button">나의 목록에 담기 <span aria-hidden="true">＋</span></button><a class="source-link" id="detail-source" rel="noopener noreferrer" target="_blank">원본 포스터와 출처 보기 ↗</a><p class="source-note" id="detail-license"></p></div></div>
+  </dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title"><button class="dialog-close" id="about-close" aria-label="기록관 소개 닫기">×</button><p class="eyebrow">필름 월</p><h2 id="about-title">영화를 위한 한 면의 벽.</h2><p>유리 포스터 월을 자유롭게 움직이며 무성영화 시대의 스무 편을 만나 보세요. 마음에 드는 영화는 나의 목록에 담을 수 있습니다.</p><p>포스터는 위키미디어 공용의 공공 저작물 자료를 바탕으로 하며, 각 영화 정보에서 원본 페이지를 확인할 수 있습니다. 나의 목록은 현재 브라우저에만 저장되므로 다른 기기와 동기화되지 않으며, 브라우저 데이터를 지우면 함께 삭제됩니다.</p><a href="./SOURCES.md" rel="noopener" target="_blank">전체 이미지 기록 보기 ↗</a></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="no-script">영화관을 볼 수 있도록 자바스크립트를 켜 주세요. 이미지 출처는 <a href="./SOURCES.md">자료 기록</a>에서 확인할 수 있습니다.</p></noscript>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
